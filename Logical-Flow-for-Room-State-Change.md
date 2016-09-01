@@ -25,6 +25,11 @@ PUT to the rooms endpoint, which has the *building*, and *room* as URL parameter
     * `muted`: true/false mute the audio.
     * `volume`: numeric value defining the desired percentage of volume output (0-100)
 
+Example PUT URL:
+```
+http://hostname/buildings/ITB/rooms/1100A
+```
+
 Example PUT body (not all fields are required):  
 ```
 {
