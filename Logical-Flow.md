@@ -25,7 +25,7 @@ PUT to the rooms endpoint, which has the *building*, and *room* as URL parameter
     * `muted`: true/false mute the audio.
     * `volume`: numeric value defining the desired percentage of volume output (0-100)
 
-Example PUT body:  
+Example PUT body (not all fields are required):  
 ```
 {
   "displays": [{
@@ -42,7 +42,7 @@ Example PUT body:
     "power": "on"
   }],
   "currentVideoInput": "cp1",
-  currentAudioInput: "roku"
+  "currentAudioInput": "roku"
 }
 ```
 
