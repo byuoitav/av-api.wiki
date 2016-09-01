@@ -2,7 +2,7 @@
 The AV API makes decisions based on a user-provided JSON payload and information in a database to set devices to a desired state.
 
 ## PUT Definition
-PUT to the rooms endpoint, which has the *building*, and *room* as URL parameters and contains a payload containing a JSON document with one or more of the following options:  
+An HTTP PUT to a rooms endpoint (see below for example) which has the `building`, and `room` as URL parameters also contains a JSON payload with one or more of the following options:  
 
 - `currentVideoInput`: The desired video input (source) for all video output devices
   in the room.
