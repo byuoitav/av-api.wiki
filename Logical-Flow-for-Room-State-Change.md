@@ -2,28 +2,27 @@
 The AV API makes decisions based on a user-provided JSON payload and information in a database to set devices to a desired state.
 
 ## PUT Definition
-
 PUT to the rooms endpoint, which has the *building*, and *room* as URL parameters and contains a payload containing a JSON document with one or more of the following options:  
 
 - `currentVideoInput`: The desired video input (source) for all video output devices
   in the room.
 - `currentAudioInput`: The desired  audio input (source) for all audio output devices
   in the room.
-  * `displays`: An array of display (video output) devices with desired state defined in the provided values. Potential properties:
-    * `name`: **Required** The name of the device. (D1, CP1, roku, etc.) This can
+  - `displays`: An array of display (video output) devices with desired state defined in the provided values. Potential properties:
+    - `name`: **Required** The name of the device. (D1, CP1, roku, etc.) This can
     also be the device type (TV, Projector, etc.)
-    * `power`: The desired power state of the device.
-    * `blanked`: true/false blank the display.
-    * `input`: The desired video input for the device. This will override the room
+    - `power`: The desired power state of the device.
+    - `blanked`: true/false blank the display.
+    - `input`: The desired video input for the device. This will override the room
     defined currentVideoInput.
-  * `audioDevices`: an array of audio devices (Audio output) with desired state defined in the provided values. Potential properties:
-    * `name`: **Required** The name of the device. (D1, CP1, roku, etc.) This can
+  - `audioDevices`: an array of audio devices (Audio output) with desired state defined in the provided values. Potential properties:
+    - `name`: **Required** The name of the device. (D1, CP1, roku, etc.) This can
     also be the device type (TV, Projector, etc.)
-    * `power`: The desired power state of the device.
-    * `input`: The desired video input for the device. This will override the room
+    - `power`: The desired power state of the device.
+    - `input`: The desired video input for the device. This will override the room
     defined currentVideoInput.
-    * `muted`: true/false mute the audio.
-    * `volume`: numeric value defining the desired percentage of volume output (0-100)
+    - `muted`: true/false mute the audio.
+    - `volume`: numeric value defining the desired percentage of volume output (0-100)
 
 Example PUT URL:
 ```
@@ -56,7 +55,7 @@ Note that a device can exist both in the `displays` and the `audioDevices` array
 ## Logical Flow of API
 
 ### Overview
-Essentially there are 6 properties of rooms that can be changed via the API, they are:
+Essentially there are 6 properties of rooms that can be changed via the API:
 
 1. Video Input
 1. Audio Input
@@ -65,7 +64,7 @@ Essentially there are 6 properties of rooms that can be changed via the API, the
 1. Device Muted
 1. Power
 
-It is important to note that we can set the Audio/Video input on a room wide basis, but these are functionally aliases to set Audio and Video input for each individual `audioOut` and `videoOut` device in the room.
+It is important to note that we can set the audio/video input on a room wide basis, but these are functionally aliases to set audio and video input for each individual `audioOut` and `videoOut` device in the room.
 
 The API checks the PUT body for which attributes were passed in, upon presence of an attribute the API runs through the logic defined below to set the properties of the devices to the desired state.
 
@@ -73,22 +72,19 @@ The mapping of PUT values to properties is included for the sake of completeness
 
 |PUT Body Field|Room Properties|
 |---|---|
-|CurrentVideoInput  |  Video Input (for all devices with the *videoOut* role in room)|
-|CurrentAudioInput  |  Audio Input (for all devices with the *audioOut* role in room)|
-|Display/Power      |  Power|
-|Display/Input      |  VideoInput|
-|Display/Blanked    |  Display Blanked|
-|AudoDevice/Power   |  Power|
-|AudioDevice/Volume |  Volume|
-|AudioDevice/Muted  |  DeviceMuted |
+|CurrentVideoInput|Video Input (for all devices with the *videoOut* role in room)|
+|CurrentAudioInput|Audio Input (for all devices with the *audioOut* role in room)|
+|Display/Power|Power|
+|Display/Input|VideoInput|
+|Display/Blanked|Display Blanked|
+|AudioDevice/Power|Power|
+|AudioDevice/Volume|Volume|
+|AudioDevice/Muted|DeviceMuted|
 
+## Logical Flow per Property
 
-### Logical Flow per Property
-
-#### Video Input
-
-###### Payload Requirements
-It is important to note that in addition the the fields defined in the payload the building and room are defined by the user via URL parameter (e.g. `https://[serviceHostname]/buildings/ITB/rooms/1100A`).
+### Video Input
+> It is important to note that in addition to the fields defined in the payload, the building and room are defined by the user via URL parameter (e.g. `https://[serviceHostname]/buildings/ITB/rooms/1100A`).
 
 The required payload to change the video input is (at minimum):
 ```
@@ -97,7 +93,7 @@ The required payload to change the video input is (at minimum):
 }
 ```
 
-However if more granular control is required the post body can define inputs on a display by display basis.
+However if more granular control is required the post body can define inputs on a display-by-display basis:
 ```
 {
   "displays" :[{
@@ -107,7 +103,7 @@ However if more granular control is required the post body can define inputs on 
 }
 ```
 
-The two may be mixed, with the `input` defined in the devices array overriding the `currentVideoInput` field for the devices defined. So:
+The two may be mixed, with the `input` defined in the devices array overriding the `currentVideoInput` field for the devices defined. The following would result in `display3` being set to `roku`, with *all other displays* being set to `cp1`:
 ```
 {
   "currentVideoInput": "cp1",
@@ -118,9 +114,7 @@ The two may be mixed, with the `input` defined in the devices array overriding t
 }
 ```
 
-Would result in `display3` being set to `roku`, with *all other displays* being set to `cp1`.
-
-##### Logical code flow
+## Logical code flow
 Following the determination that a video input state has been set for one or more output devices, the API needs to validate the requested state and issue a command to the devices specified to set the state. As devices traditionally set their input based on physical ports (`hdmi1`, `hdmi2`, `HDBaseT`, etc.) rather than what device is plugged into that port (computer, BlueRay, Roku, etc.) the API needs to retrieve the following information from the database.
 
 What command to issue:
