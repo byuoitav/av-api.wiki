@@ -46,7 +46,7 @@ Example PUT body (not all fields are required):
 }
 ```
 
-Note that a device can exist both in the Displays and the AudioDevices arrays, as those are *logical* distinctions and there are devices that fill both Logical roles (e.g. a television).
+Note that a device can exist both in the `displays` and the `audioDevices` arrays, as those are *logical* distinctions and there are devices that fill both logical roles (e.g. a television).
 
 ## Logical Flow of API
 
