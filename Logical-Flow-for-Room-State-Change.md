@@ -27,7 +27,7 @@ PUT to the rooms endpoint, which has the *building*, and *room* as URL parameter
 
 Example PUT URL:
 ```
-http://hostname/buildings/ITB/rooms/1100A
+https://[serviceHostname]/buildings/ITB/rooms/1100A
 ```
 
 Example PUT body (not all fields are required):  
@@ -88,7 +88,7 @@ The mapping of PUT values to properties is included for the sake of completeness
 #### Video Input
 
 ###### Payload Requirements
-It is important to note that in addition the the fields defined in the payload the building and room are defined by the user via URL parameter (e.g. `http://hostname/buildings/ITB/rooms/1100A`).
+It is important to note that in addition the the fields defined in the payload the building and room are defined by the user via URL parameter (e.g. `https://[serviceHostname]/buildings/ITB/rooms/1100A`).
 
 The required payload to change the video input is (at minimum):
 ```
