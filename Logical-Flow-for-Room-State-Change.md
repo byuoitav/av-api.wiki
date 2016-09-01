@@ -46,14 +46,12 @@ The two may be mixed, with the `input` defined in the devices array overriding t
 Upon receiving a PUT payload, the API needs to validate the requested state and issue a command to the devices specified to set the state. As display devices traditionally set their input based on physical ports (`hdmi1`, `hdmi2`, `HDBaseT`, etc.) rather than by what device is plugged into that port (computer, Blu-ray, Roku, etc.) the API needs to retrieve the following information from the database before acting.
 
 What command to issue:
-- DeviceIP
-- Port for the device to change input to
+- The `deviceIP`
+- The `port` for the device to change input to
 
 Where to issue the command to:
-- Microservice to communicate with the devices
-- Endpoint on the relevant microservice to call
-
-The steps vary slightly between setting an input for individual devices and the room as a whole, and both flows of logic will be represented here.
+- The `microservice` to communicate with the devices
+- The `endpoint` on the relevant microservice to call
 
 For each display specified in the retrieved `displays` array, the API then does the following:
 
@@ -72,7 +70,7 @@ For each display specified in the retrieved `displays` array, the API then does 
   * If the command is enabled.
 1. Validate that the command is enabled.  
 1. Replace the `address` and `port` URL parameters in the endpoint with the values retrieved earlier.
-1. Send a GET request to the address defined by the concatenation of the microservice and endpoint.
+1. Send a GET request to the address defined by the concatenation of the `microservice` and `endpoint`.
 1. Confirm command success.
 
 ## Set Video Input for All Devices
