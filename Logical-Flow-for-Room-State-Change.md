@@ -52,6 +52,18 @@ Example PUT body (not all fields are required):
 
 Note that a device can exist both in the `displays` and the `audioDevices` arrays, as those are *logical* distinctions and there are devices that fill both logical roles (e.g. a television).
 
+## PUT Value to Room Property Mapping
+|PUT Body Field|Room Properties|
+|---|---|
+|CurrentVideoInput|Video Input (for all devices with the *videoOut* role in room)|
+|CurrentAudioInput|Audio Input (for all devices with the *audioOut* role in room)|
+|Display/Power|Power|
+|Display/Input|VideoInput|
+|Display/Blanked|Display Blanked|
+|AudioDevice/Power|Power|
+|AudioDevice/Volume|Volume|
+|AudioDevice/Muted|DeviceMuted|
+
 ## Logical Flow of API
 
 ### Overview
@@ -67,19 +79,6 @@ Essentially there are 6 properties of rooms that can be changed via the API:
 It is important to note that we can set the audio/video input on a room wide basis, but these are functionally aliases to set audio and video input for each individual `audioOut` and `videoOut` device in the room.
 
 The API checks the PUT body for which attributes were passed in, upon presence of an attribute the API runs through the logic defined below to set the properties of the devices to the desired state.
-
-The mapping of PUT values to properties is included for the sake of completeness:
-
-|PUT Body Field|Room Properties|
-|---|---|
-|CurrentVideoInput|Video Input (for all devices with the *videoOut* role in room)|
-|CurrentAudioInput|Audio Input (for all devices with the *audioOut* role in room)|
-|Display/Power|Power|
-|Display/Input|VideoInput|
-|Display/Blanked|Display Blanked|
-|AudioDevice/Power|Power|
-|AudioDevice/Volume|Volume|
-|AudioDevice/Muted|DeviceMuted|
 
 ## Logical Flow per Property
 
@@ -115,7 +114,7 @@ The two may be mixed, with the `input` defined in the devices array overriding t
 ```
 
 ## Logical code flow
-Following the determination that a video input state has been set for one or more output devices, the API needs to validate the requested state and issue a command to the devices specified to set the state. As devices traditionally set their input based on physical ports (`hdmi1`, `hdmi2`, `HDBaseT`, etc.) rather than what device is plugged into that port (computer, BlueRay, Roku, etc.) the API needs to retrieve the following information from the database.
+Following the determination that a video input state has been set for one or more output devices, the API needs to validate the requested state and issue a command to the devices specified to set the state. As devices traditionally set their input based on physical ports (`hdmi1`, `hdmi2`, `HDBaseT`, etc.) rather than what device is plugged into that port (computer, Blu-ray, Roku, etc.) the API needs to retrieve the following information from the database.
 
 What command to issue:
 - DeviceIP
@@ -127,7 +126,7 @@ Where to issue the command to:
 
 The steps vary slightly between setting an input for individual devices and the room as a whole, and both flows of logic will be represented here.
 
-###### Set video input for individual device
+### Set video input for individual device
 For each display specified in the displays array:
 1. Validate that the name specified corresponds to a device in the room with the `videoOut` role.
 1. Validate that the input specified corresponds to the name/type of a device in the room with the `videoIn` role.
@@ -147,8 +146,7 @@ For each display specified in the displays array:
 1. Send a GET request to the address defined by the concatenation of the microservice and endpoint.
 1. Confirm command success.
 
-**Set video input for all devices**
-
+### Set video input for all devices
 1. Validate that input specified in `currentVideoInput` corresponds to the name/type of a device in the room with the `videoIn` role.
 1. Retrieve all devices and their information in the room with the `videoOut` role.
 1. For each device specified go through steps 3-9 specified above.
