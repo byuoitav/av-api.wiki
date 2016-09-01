@@ -61,7 +61,6 @@ Note that a device can exist both in the `displays` and the `audioDevices` array
 |`audioDevice`/`muted`|`deviceMuted`|
 
 ## Logical Flow of API
-### Overview
 There are 6 properties of rooms that can be changed via the API:
 
 1. Video Input
@@ -116,6 +115,7 @@ Where to issue the command to:
 The steps vary slightly between setting an input for individual devices and the room as a whole, and both flows of logic will be represented here.
 
 For each display specified in the retrieved `displays` array, the API then does the following:
+
 1. Validate that the name specified corresponds to a device in the room with the `videoOut` role.
 1. Validate that the input specified corresponds to the name/type of a device in the room with the `videoIn` role.
 1. Retrieve display information. From the display information that is returned, we care about the following two fields:
@@ -134,7 +134,7 @@ For each display specified in the retrieved `displays` array, the API then does 
 1. Send a GET request to the address defined by the concatenation of the microservice and endpoint.
 1. Confirm command success.
 
-### Set video input for all devices
+## Set Video Input for All Devices
 1. Validate that input specified in `currentVideoInput` corresponds to the name/type of a device in the room with the `videoIn` role.
 1. Retrieve all devices and their information in the room with the `videoOut` role.
 1. For each device specified go through steps 3-9 specified above.
