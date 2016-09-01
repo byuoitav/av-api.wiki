@@ -149,6 +149,7 @@ For each display specified in the displays array:
 1. Confirm command success.
 
 **Set video input for all devices**
+
 1. Validate that input specified in `currentVideoInput` corresponds to the name/type of a device in the room with the `videoIn` role.
 1. Retrieve all devices and their information in the room with the `videoOut` role.
 1. For each device specified go through steps 3-9 specified above.
