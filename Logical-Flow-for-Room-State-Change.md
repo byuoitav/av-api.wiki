@@ -13,7 +13,7 @@ There are 6 properties of rooms that can be changed via the API:
 
 > We can set the audio/video input on a room wide basis, but these are functionally aliases to set audio and video input for each individual `audioOut` and `videoOut` device in the room.
 
-The API checks the PUT body for which attributes were passed in, and, upon presence of an attribute, the API runs through the logic defined below for each property involved to set the properties of the devices to the desired state.
+The API checks the [PUT body](https://github.com/byuoitav/av-api/wiki/PUT-Body-Definition) for which attributes were passed in, and, upon presence of an attribute, the API runs through the logic defined below for each property involved to set the properties of the devices to the desired state.
 
 For our purposes, let's examine the process necessary for changing a video input. The required payload to change the video input is (at minimum):
 ```
