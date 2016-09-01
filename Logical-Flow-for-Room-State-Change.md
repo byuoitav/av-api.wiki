@@ -1,4 +1,4 @@
-## tl;dr
+## TL;DR
 The AV API makes decisions based on a user-provided JSON payload and information in a database to set devices to a desired state.
 
 ## PUT Definition
