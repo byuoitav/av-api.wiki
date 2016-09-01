@@ -60,7 +60,7 @@ Essentially there are 6 properties of rooms that can be changed via the API, the
 1. Device Muted
 1. Power
 
-It is important to note that we can set the Audio/Video input on a room wide basis, but these are functionally aliases to set Audio and Video input for each individual AudioOut and VideoOut device in the room.
+It is important to note that we can set the Audio/Video input on a room wide basis, but these are functionally aliases to set Audio and Video input for each individual `audioOut` and `videoOut` device in the room.
 
 The API checks the PUT body for which attributes were passed in, upon presence of an attribute the API runs through the logic defined below to set the properties of the devices to the desired state.
 
