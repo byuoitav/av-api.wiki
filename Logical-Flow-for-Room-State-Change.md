@@ -4,25 +4,21 @@ The AV API makes decisions based on a user-provided JSON payload and information
 ## PUT Definition
 An HTTP PUT to a rooms endpoint (see below for example) which has the `building`, and `room` as URL parameters also contains a JSON payload with one or more of the following options:  
 
-- `currentVideoInput`: The desired video input (source) for all video output devices
-  in the room.
-- `currentAudioInput`: The desired  audio input (source) for all audio output devices
-  in the room.
-  - `displays`: An array of display (video output) devices with desired state defined in the provided values. Potential properties:
-    - `name`: **Required** The name of the device. (D1, CP1, roku, etc.) This can
-    also be the device type (TV, Projector, etc.)
+- `currentVideoInput`: The desired video input (source) for all video output devices in the room.
+- `currentAudioInput`: The desired  audio input (source) for all audio output devices in the room.
+  - `displays`: An array of display (video output) devices with desired state defined in the provided values.
+    - `name`: **Required** The name of the device. (D1, CP1, roku, etc.) This can also be the device type (TV, Projector, etc.).
     - `power`: The desired power state of the device.
     - `blanked`: true/false blank the display.
-    - `input`: The desired video input for the device. This will override the room
-    defined currentVideoInput.
-  - `audioDevices`: an array of audio devices (Audio output) with desired state defined in the provided values. Potential properties:
+    - `input`: The desired video input for the device. This will override the room defined currentVideoInput.
+  - `audioDevices`: an array of audio devices (Audio output) with desired state defined in the provided values.
     - `name`: **Required** The name of the device. (D1, CP1, roku, etc.) This can
-    also be the device type (TV, Projector, etc.)
+    also be the device type (TV, Projector, etc.).
     - `power`: The desired power state of the device.
     - `input`: The desired video input for the device. This will override the room
     defined currentVideoInput.
-    - `muted`: true/false mute the audio.
-    - `volume`: numeric value defining the desired percentage of volume output (0-100)
+    - `muted`: A boolean representing whether or not audio is muted.
+    - `volume`: A numeric value defining the desired percentage of volume output (0-100).
 
 Example PUT URL:
 ```
