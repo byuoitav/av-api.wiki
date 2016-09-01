@@ -53,6 +53,7 @@ Where to issue the command to:
 - The `microservice` to communicate with the devices
 - The `endpoint` on the relevant microservice to call
 
+### Steps
 For each display specified in the retrieved `displays` array, the API then does the following:
 
 1. Validate that the name specified corresponds to a device in the room with the `videoOut` role.
