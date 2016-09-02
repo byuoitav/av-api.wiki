@@ -11,7 +11,7 @@ There are 6 properties of rooms that can be changed via the API:
 1. Audio Muted
 1. Power
 
-> We can set the audio/video input on a room wide basis, but these are functionally aliases to set audio and video input for each individual `audioOut` and `videoOut` device in the room.
+> We can set a given audio or video input on a room wide basis, which is in effect setting the given audio or video input on each individual `audioOut` and `videoOut` device in the room.
 
 The API checks the [PUT body](https://github.com/byuoitav/av-api/wiki/PUT-Body-Definition) for which attributes were passed in, and, upon presence of an attribute, the API runs through the logic defined below for each property involved to set the properties of the devices to the desired state.
 
