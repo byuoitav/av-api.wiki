@@ -8,7 +8,7 @@ There are 6 properties of rooms that can be changed via the API:
 1. Audio Input
 1. Display Blanked
 1. Volume
-1. Device Muted
+1. Audio Muted
 1. Power
 
 > We can set the audio/video input on a room wide basis, but these are functionally aliases to set audio and video input for each individual `audioOut` and `videoOut` device in the room.
