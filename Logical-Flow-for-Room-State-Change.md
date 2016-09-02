@@ -22,7 +22,7 @@ For our purposes, let's examine the process necessary for changing a video input
 }
 ```
 
-Note that because a display was not specified, such a directive will be applied globally (to all display devices in the room). For more granular control, the PUT body can define inputs on a per display basis:
+Note that because a display was not specified, such a directive will be applied to all display devices in the room. For more granular control, the PUT body can define inputs on a per display basis:
 ```
 {
   "displays" :[{
