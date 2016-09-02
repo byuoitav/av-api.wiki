@@ -32,7 +32,7 @@ Note that because a display was not specified, such a directive will be applied 
 }
 ```
 
-The two may be mixed, with the `input` defined in the devices array overriding the `currentVideoInput` field for the devices defined. The following would result in `display3` being set to `roku`, with *all other displays* being set to `cp1`:
+It is also possible to combine both approaches: define an input for the room, then specify a specific input for explicit device(s) in the room. In the following example all displays in the room are set to `cp1', and then we override this setting for a specific device by specifying input `roku` for `display3`:
 ```
 {
   "currentVideoInput": "cp1",
