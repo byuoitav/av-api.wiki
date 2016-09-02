@@ -22,7 +22,7 @@ For our purposes, let's examine the process necessary for changing a video input
 }
 ```
 
-For more granular control, the PUT body can define inputs on a display-by-display basis:
+For more granular control, the PUT body can define inputs on a per display basis:
 ```
 {
   "displays" :[{
