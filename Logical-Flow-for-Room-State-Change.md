@@ -18,7 +18,7 @@ For each attribute present in the [PUT body](https://github.com/byuoitav/av-api/
 For our purposes, let's examine the process necessary for changing a video input. The required payload to change the video input is (at minimum):
 ```
 {
-  "currentVideoInput": "name"
+  "currentVideoInput": "cp1"
 }
 ```
 
@@ -44,37 +44,37 @@ It is also possible to combine both approaches: define an input for all displays
 ```
 
 ### Steps
-Upon receiving a PUT payload, the API needs to validate the requested state and issue a command to the devices specified to set the state. As display devices traditionally set their input based on physical ports (`hdmi1`, `hdmi2`, `HDBaseT`, etc.) rather than by what device is plugged into that port (computer, Blu-ray, Roku, etc.) the API needs to retrieve the following information from the database before acting.
+Upon receiving a PUT payload, the API validates that it has received a well-formed state change request and verifies that the requested state change for the given device(s) is possible. It then issues a command to the device(s) specified to set the state. 
 
-What command to issue:
-- The `deviceIP`
-- The `port` for the device to change input to
-
-Where to issue the command to:
-- The `microservice` to communicate with the devices
+In order to carry out the state change, the API needs to obtain the following information for each device:
+- the `address` of the display device
+- The display's `port` connected to the input device, where `port` is the physical port on the display device (display devices don't know what input device is connected on a given port, they only know a list of ports and which is selected)
+- The `microservice` that communicates with the given display device
 - The `endpoint` on the relevant microservice to call
 
-For each display specified in the retrieved `displays` array, the API then does the following:
+:
 
-1. Validate that the name specified corresponds to a device in the room with the `videoOut` role.
-1. Validate that the input specified corresponds to the name/type of a device in the room with the `videoIn` role.
-1. Retrieve display information. From the display information that is returned, we care about the following two fields:
+
+#### For each display that needs to change input, the API then does the following:
+1. Validate that the display name specified (e.g. `display1`) corresponds to one or more devices in the room with the `videoOut` role.
+1. Validate that the input specified (e.g. `roku`) corresponds to the name of one and only one device in the room with the `videoIn` role. All device names within room scope are unique.
+1. Retrieve the following information for each display obtained in the previous step:
   * IPAddress
   * Port Configuration (What devices are plugged into which port)
-1. Validate that the input specified is plugged into the display. Retrieve the port name.  
-1. Retrieve the information associated with the `changeInput` command for the device. Included in this will be the following information:
+1. Validate that the requested input device is connected to one of the display's ports; retrieve the port name.  
+1. Retrieve the following information associated with the `changeInput` command for the device:
+  * If the command is enabled.
   * Microservice Address
   * Microservice Endpoint
     * By convention the endpoint associated with the `changeInput` command will have two parameters:
       * `address`
       * `port`
-  * If the command is enabled.
 1. Validate that the command is enabled.  
-1. Replace the `address` and `port` URL parameters in the endpoint with the values retrieved earlier.
+1. Form a URL with the Microservice address, device `address` and `port` parameters. (e.g. `https://myservice.byu.edu/10.66.9.14/input/hdmi1`
 1. Send a GET request to the address defined by the concatenation of the `microservice` and `endpoint`.
 1. Confirm command success.
 
-## Set Video Input for All Devices
-1. Validate that input specified in `currentVideoInput` corresponds to the name/type of a device in the room with the `videoIn` role.
+#### Set Video Input for All Devices
+1. Validate that input specified in `currentVideoInput` corresponds to the name of one and only one device in the room with the `videoIn` role. All device names within room scope are unique.
 1. Retrieve all devices and their information in the room with the `videoOut` role.
-1. For each device specified go through steps 3-9 specified above.
+1. For each device retrieved in the previous step go through steps 3-9 specified above.
