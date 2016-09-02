@@ -44,6 +44,8 @@ It is also possible to combine both approaches: define an input for all displays
 ```
 
 ### Steps
+>Note: It may be useful to reference the [AV API configuration database schema](https://raw.githubusercontent.com/byuoitav/configuration-database-microservice/master/schema.png) while reviewing this section.
+
 Upon receiving a PUT payload, the API validates that it has received a well-formed state change request and verifies that the requested state change for the given device(s) is possible. It then issues a command to the device(s) specified to set the state. 
 
 In order to carry out the state change, the API needs to obtain the following information for each device:
