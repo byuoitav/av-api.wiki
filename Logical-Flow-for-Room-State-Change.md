@@ -32,7 +32,7 @@ Note that because a display was not specified, such a directive will be applied 
 }
 ```
 
-It is also possible to combine both approaches: define an input for all displays in the room, then explicitly specify input(s) for one or more device(s) in the room. In the following example all displays in the room are set to `cp1', and then we override this setting for a specific device by specifying input `roku` for `display3`:
+It is also possible to combine both approaches: define an input for all displays in the room, then explicitly specify input(s) for one or more device(s) in the room. In the following example all displays in the room are set to `cp1`, and then we override this setting for a specific device by specifying input `roku` for `display3`:
 ```
 {
   "currentVideoInput": "cp1",
