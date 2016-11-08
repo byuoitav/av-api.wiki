@@ -1,7 +1,7 @@
 ## TL;DR
 The AV API makes decisions based on a user-provided JSON payload and information in a database to set devices to a desired state.
 
-## Logical Flow
+## Interaction overview
 There are 6 properties of rooms that can be changed via the API:
 
 1. Video Input
