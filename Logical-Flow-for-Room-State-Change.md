@@ -44,7 +44,7 @@ It is also possible to combine both approaches: define an input for all displays
 ```
 
 ### Steps
->Note: It may be useful to reference the [AV API configuration database schema](https://raw.githubusercontent.com/byuoitav/configuration-database-microservice/master/schema.png) while reviewing this section.
+>Note: It may be useful to reference the [AV API configuration database schema](https://raw.githubusercontent.com/byuoitav/configuration-database-microservice/master/docs/schema.png) while reviewing this section.
 
 1. Get room configuration for room from Database
   - Configuration contains a `Reconcile()` action
