@@ -39,3 +39,26 @@ It is also possible to combine both approaches: define an input for all displays
   }]
 }
 ```
+
+An example of a full payload with a value for all available properties follows.
+
+```
+{
+  "currentVideoInput": "computer",
+  "currentAudioInput": "comptuer",
+  "power": "on",
+  "displays": [{
+    "name": "dp1",
+    "power": "on",
+    "input": "roku",
+    "blanked": false
+  }],
+  "audioDevices": [{
+    "name": "audio1",
+    "power": "standby",
+    "input": "roku",
+    "muted": false,
+    "volume": 50
+  }]
+}
+```
