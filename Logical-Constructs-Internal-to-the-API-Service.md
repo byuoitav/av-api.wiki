@@ -101,14 +101,16 @@ The **ActionStructure** elements will be evaluated (executed) in the order retur
 
 ### Action Structure
 
-An Action Structure is an internal construct containing information necessary to the validation and execution of a specific **command** against a specific device. 
+An Action Structure is an internal construct containing information necessary to the validation and execution of a specific **command** against a specific device.
 
 It contains the following properties:
 
-|||
+|Property Name| Short Description |
 |---|---|
 |Name | This corresponds to a **command** name. |
 |DeviceSpecific | A boolean denoting if the **Action Structure** was generated as part of a room wide-property (`false`) or a device-specific property (`true`)|
 |Device | The device for the **Action Structure** to be evaluated against.|
 |Overridden| A boolean denoting if this **Action Structure** has been overridden by another.|
-|Params | A list of parameters to be used in the execution of the **Command**. These are ordered. |
+|Params | A map linking **command** parameters to values.|
+
+> Parameters for a command are denoted in the endpoint field of the command. They take the form of `:<Parameter name>`. When the command is being executed these placeholders in the endpoint will be replaced by parameters from the Params map in the Action Structure
