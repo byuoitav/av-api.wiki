@@ -109,6 +109,6 @@ It contains the following properties:
 |---|---|
 |Name | This corresponds to a **command** name. |
 |DeviceSpecific | A boolean denoting if the **Action Structure** was generated as part of a room wide-property (`false`) or a device-specific property (`true`)|
-|Params | A list of parameters to be used in the execution of the **Command** these are ordered. |
 |Device | The device for the **Action Structure** to be evaluated against.|
 |Overridden| A boolean denoting if this **Action Structure** has been overridden by another.|
+|Params | A list of parameters to be used in the execution of the **Command**. These are ordered. |
