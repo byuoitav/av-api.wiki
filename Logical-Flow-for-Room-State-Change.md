@@ -47,28 +47,18 @@ The AV-API maintains these mappings, as well as any logic surrounding command ex
 
 
 ### Steps
->Note: It may be useful to reference the [AV API configuration database schema](https://raw.githubusercontent.com/byuoitav/configuration-database-microservice/master/docs/schema.png) and the [[Logical Constructs|Logical Constructs Internal to the API Service]] while reviewing this section.
+>Note: It may be useful to reference the [AV API configuration database schema](https://raw.githubusercontent.com/byuoitav/configuration-database-microservice/master/docs/schema.png) and the [[Logical Constructs Explanation|Logical Constructs Internal to the API Service]] while reviewing this section.
 
 1. Get room configuration for room from Database
-  - Configuration contains a `Reconcile()` action
-  - Configuration contains commands for the configuration
-    - Each command contains
-      - Priority
-      - `Evaluate()` and `Validate()` action
 1. Order commands in the configuration based on priority
 1. For each command call:
   1. `Evaluate()`
-    - `Evaluate()` takes a the information in the PUT body + room information and returns a list of actions corresponding to that command.
-        - Can perform any sort of inner-command logic required for the configuration (i.e. scaling volume levels)
-        - Each action contains
-          - A device
-          - A command name
-          - A set of parameters (if necessary for the action)
   1. `Validate()`
-        - `Validate()` takes the list of commands and checks if the commands/parameters are valid for the device specified. Returns true/false
-        - If validate returns true, add to compiled list of actions from all commands
-1. Once list of actions has been compiled for all commands in the configuration, call `Reconcile()`
-    - `Reconcile()` takes the list of actions and can perform any sort of checking, reordering, or any other configuration specific actions that are inter-action, and returns an ordered list of actions. (the logic is dependent on the interplay of actions/commands. i.e. Always turn D1 on before D2)
-1. For each action in the list, execute it. 
-1. Return new state + report of actions taken.
+  1. If `Validate()` returns true - aggregate list of ActionStructures with those generated previously
+1. Call `Reconcile()` with list of all ActionStructures generated
+1. For each action in the list returned by `Reconcile()`
+  1. Replace Endpoint parameters with those in the ActionStructure
+  1. Make GET request against the command URL
+  1. Report command execution to ELK
+1. Return new state + report of actions taken
 
