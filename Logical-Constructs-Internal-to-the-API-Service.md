@@ -40,6 +40,8 @@ Some command require parameters (SetVolume and ChangeInput) while others do not 
 
 Parameters for a command are denoted in the endpoint field of the command. They take the form of `:<Parameter name>`. When the command is being executed these placeholders in the endpoint will be replaced by parameters from the `params` map in the **Action Structure**
 
+The exception is :address, which is necessary for every command and will be replaced with the address of the device the command is being executed against. Thus **It is not necessary to include the address parameter in this list**
+
 ### Room Configuration
 
 A Room Configuration represents the logical rules that govern the interaction with a room. In our paradigm that takes the form of a set of links to implementations of the **Command Evaluator** interfaces. This set determines the behavior of each command for rooms with this configuration. (e.g. Scaling of volume levels from Max=100 to Max==70)
