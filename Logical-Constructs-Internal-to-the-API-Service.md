@@ -110,4 +110,5 @@ It contains the following properties:
 |DeviceSpecific | A boolean denoting if the **Action Structure** was generated as part of a room wide-property (`false`) or a device-specific property (`true`)|
 |Device | The device for the **Action Structure** to be evaluated against.|
 |Overridden| A boolean denoting if this **Action Structure** has been overridden by another.|
+|GeneratingEvaluator| A string providing a link to the CommandEvaluator that generated the Action Structure |
 |Params | A map linking **command** parameters to values.|
