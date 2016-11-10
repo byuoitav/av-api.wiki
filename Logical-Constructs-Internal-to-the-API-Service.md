@@ -62,7 +62,7 @@ Command Evaluator is an interface with three methods, each with a different purp
 1. GetIncompatableActions
 
 
-##### Evalaute
+#### Evalaute
 
 `Evaluate(base.PublicRoom) ([]ActionStructure, error)`
 
@@ -72,13 +72,13 @@ The primary purpose of the evaluate command is to generate commands and paramete
 
 Evaluate can also perform configuration-specific mappings for commands and parameters. (e.g. scaling volume levels)
 
-##### Validate
+#### Validate
 
 `Validate(ActionStructure) error`
 
 Validate accepts an **ActionStructure** object and determines if the command and parameter are valid for the device specified.
 
-##### GetIncompatableActions
+#### GetIncompatableActions
 
 `GetIncompatableCommands() []string`
 
@@ -91,7 +91,7 @@ An action reconciler is an interface containing one function
 
 1. Reconcile
 
-##### Reconcile
+#### Reconcile
 
 `Reconcile([]ActionStructure) [([]ActionStructure, error)`
 
