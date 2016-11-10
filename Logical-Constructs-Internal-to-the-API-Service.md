@@ -10,8 +10,6 @@ The main logical unit used in the API. This is separate from a **Room**, which i
 
 Public Room, however, is not a strict subset of a **Room**. Devices within the room are separated into the general categories of "Display" and "Audio Device" within a Public Room, this division is not apparent in a **Room** object.
 
-[LinkToCode](blablah.html)
-
 ### Room
 > Note this may be renamed to 'internal room' or efforts may be taken to reconcile the two structures.
 
@@ -22,9 +20,6 @@ A Room contains:
 * a **Room Configuration**
 * a set of **Commands** available for the room
 * and a set of **Devices** contained within the room
-
-
-[LinkToCode](blablah.html)
 
 ### Command
 
