@@ -2,7 +2,7 @@
 
 Understanding the internal workings of the AV API Service (hereafter referred to as "the API") necessitate the understanding of some of the structs. While names reflect usage some definitions aid in understanding further documentation.
 
-Each section defines a logical struct, as well as a brief description/justification for it's use.
+Each section defines a logical struct, as well as a brief description of it's use.
 
 ### Public Room
 
