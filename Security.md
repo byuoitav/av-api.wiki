@@ -1,3 +1,5 @@
+> Note: This schema is under evaluation and may be replaced soon.
+
 ## Overview
 Security domains within the AV API will be built around the concept of personas. Each persona represents a single actor, whether they are human or or not, and is defined by the actions that persona will be allowed to perform within the API.
 
