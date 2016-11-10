@@ -5,7 +5,7 @@
 
 #### AV-API System ####
 
-  * [[Diagram | ]]
+  * [[Diagram | System Architecture]]
 
 #### Internals of the AV-API Service ####
 
