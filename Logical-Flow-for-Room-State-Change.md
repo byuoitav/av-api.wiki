@@ -1,11 +1,11 @@
 ## TL;DR
-The AV API makes decisions based on a user-provided JSON payload and information in a database to set devices to a desired state.
+The AV API makes decisions based on a user-provided JSON payload and information in a database (AV DB) to set devices to a desired state.
 
 
 
 ### Mapping state to commands
 
-The AV API is a RESTful service. Interaction occurs by requesting and setting the state of resources. Sending a PUT request with the JSON payload of:
+The AV API is a RESTful service. To modify a state, the consumer sends a PUT request with a JSON payload. For example, if we send the following JSON payload:
 
 ```
 {
@@ -16,11 +16,11 @@ The AV API is a RESTful service. Interaction occurs by requesting and setting th
 }
 ```
 
-To the endpoint `/buildings/ITB/rooms/1001D` is saying "in room 1001D in the ITB, set the power state of display D1 to on."
+To the endpoint `/buildings/ITB/rooms/1001D`, we're effectively telling the API "in the ITB, room 1001D, set the power state of display D1 to on."
 
-It is the purpose of the AV API to generate, and then execute the **command** (or commands) required to place the room into the state requested by the user. In the AV API commands are executed by calling RPC endpoints on microservices that correspond to a command and protocol. 
+It is the purpose of the AV API to generate and then execute the **command** (or commands) required to place the room into the state requested by the user. The AV API executes commands by calling RPC endpoints on microservices that correspond to a command and protocol. 
 
-Thus the body 
+Thus the JSON body passed to the AV API: 
 
 ```
 {
@@ -31,19 +31,19 @@ Thus the body
 }
 ```
 
-Must be translated to the command: 
+is then translated to the command: 
 
 ```
   http://sony-control-microservice/10.10.10.10/power/on
 ```
 
-Implying the intermediary mappings of 
+Implying the intermediary mappings of:
 
 1. Device `D1` in room `ITB-1001D` is a device that can be communicated with via the `sony-control-microservice`. 
 1. Device `D1` has address of `10.10.10.10`
 1. The property `power` with the value of `on` corresponds to the command endpoint `power/on` 
 
-The AV-API maintains these mappings, as well as any logic surrounding command execution for a given room. 
+The AV-API maintains these mappings in the AV DB, as well as any logic surrounding command execution for a given room. 
 
 
 ### Steps
