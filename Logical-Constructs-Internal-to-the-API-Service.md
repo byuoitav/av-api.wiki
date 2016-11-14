@@ -1,6 +1,6 @@
 # Overview
 
-Understanding the internal workings of the AV API Service (hereafter referred to as "the API") necessitate the understanding of some of the structs. While names reflect usage some definitions aid in understanding further documentation.
+Understanding the internal workings of the AV API Service (hereafter referred to as "the API") necessitates understanding some of the structs. While names reflect usage, further documentation can add clarification of  the different parts and their purpose.
 
 Each section defines a logical struct, as well as a brief description of it's use.
 
@@ -8,7 +8,7 @@ Each section defines a logical struct, as well as a brief description of it's us
 
 The main logical unit used in the API. This is separate from a **Room**, which is used internally. The Public Room represents the properties of a physical room exposed through the API.
 
-Public Room, however, is not a strict subset of a **Room**. Devices within the room are separated into the general categories of "Display" and "Audio Device" within a Public Room, this division is not apparent in a **Room** object.
+Public Room, however, is not a strict subset of a **Room**. Devices within the room are separated into the general categories of "Display" and "Audio Device" within a Public Room. This division is not apparent in a **Room** object.
 
 ### Room
 > Note this may be renamed to 'internal room' or efforts may be taken to reconcile the two structures.
@@ -59,7 +59,7 @@ Command Evaluator is an interface with three methods, each with a different purp
 1. GetIncompatableActions
 
 
-#### Evalaute
+#### Evaluate
 
 `Evaluate(base.PublicRoom) ([]ActionStructure, error)`
 
