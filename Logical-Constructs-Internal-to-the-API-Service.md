@@ -1,5 +1,5 @@
-
 # Overview
+> If you are new to the API, read [[this page|Logical-Flow-for-Room-State-Change]] first
 
 Understanding the internal workings of the AV API Service (hereafter referred to as "the API") necessitates understanding some of the structs. While names reflect usage, further documentation can add clarification of  the different parts and their purpose.
 
