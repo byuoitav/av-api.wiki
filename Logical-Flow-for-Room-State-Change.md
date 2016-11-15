@@ -51,8 +51,8 @@ The AV-API maintains these mappings in the AV DB, as well as any logic surroundi
 
 1. Get room configuration for room from database
 1. For each [[command evaluator|Logical-Constructs-Internal-to-the-API-Service#command-evaluator]] in the [[configuration|Logical-Constructs-Internal-to-the-API-Service#room-configuration]], call:
-  1. [[`Evaluate()`|Logical-Constructs-Internal-to-the-API-Service#evaluate]]
-  1. [[`Validate()`|Logical-Constructs-Internal-to-the-API-Service#validate]]
+  1. `[[Evaluate()|Logical-Constructs-Internal-to-the-API-Service#evaluate]]`
+  1. `[[Validate()|Logical-Constructs-Internal-to-the-API-Service#validate]]`
   1. If `Validate()` returns true - aggregate list of ActionStructures with those generated previously
 1. Call `Reconcile()` with list of all ActionStructures generated
 1. For each action in the list returned by `Reconcile()`
