@@ -27,7 +27,7 @@ A Room contains:
 * and a set of **Devices** contained within the room
 
 ### Command
-> tl;dr A command is a URL that points to a microservice that executes a command on a device `http://microservice-address.com/:address/power/on`
+> tl;dr A command is a URL that points to a microservice that executes a command on a device a la `http://microservice-address.com/:address/power/on`
 
 A command takes the form of an endpoint and a microservice address used to send a command to a device.
 
