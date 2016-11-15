@@ -1,3 +1,4 @@
+
 # Overview
 
 Understanding the internal workings of the AV API Service (hereafter referred to as "the API") necessitates understanding some of the structs. While names reflect usage, further documentation can add clarification of  the different parts and their purpose.
@@ -53,27 +54,25 @@ A Room Configuration represents the logical rules that govern the interaction wi
 
 Each Room configuration also contains a link to an implementation of the **Action Reconciler** interface. This is used to determine the interaction of commands within this room. (e.g. always turn Device1 off before Device2)
 
-### Command Evaluator
-> Familiarity with  [interfaces](https://golang.org/doc/effective_go.html#interfaces_and_types) is helpful to understanding this section
+#### Command Evaluator
+> Familiarity with [interfaces](https://golang.org/doc/effective_go.html#interfaces_and_types) is helpful to understanding this section
 
-Command Evaluator is an interface with three methods, each with a different purpose
+Command Evaluator is an interface with three methods, each with a different purpose:
 
 1. `Evaluate`
 1. `Validate`
 1. `GetIncompatableActions`
 
 #### Evaluate
-
 `Evaluate(base.PublicRoom) ([]ActionStructure, error)`
 
-Evaluate accepts a **Public Room** and returns a list of **ActionStructure** objects.
+Evaluate accepts a [Public Room](#public-room) and returns a list of **ActionStructure** objects.
 
-The primary purpose of the evaluate command is to generate commands and parameters for evaluation from a **Public Room** and map them to a device. It is not the purpose of the evaluation to determine if the command and parameter are valid for the device in question.
+The primary purpose of the evaluate command is to generate commands and parameters for evaluation from a [Public Room](#public-room) and map them to a device. It is not the purpose of the evaluation to determine if the command and parameter are valid for the device in question.
 
 Evaluate can also perform configuration-specific mappings for commands and parameters. (e.g. scaling volume levels)
 
 #### Validate
-
 `Validate(ActionStructure) error`
 
 Validate accepts an **ActionStructure** object and determines if the command and parameter are valid for the device specified.
