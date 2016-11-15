@@ -6,14 +6,14 @@ Understanding the internal workings of the AV API Service (hereafter referred to
 Each section defines a logical struct, as well as a brief description of it's use.
 
 ### Public Room
-> tl;dr A Public Room is the Go struct representing the [[PUT Body Definition|PUT-Body-Definition]].
+> TL;DR A Public Room is the Go struct representing the [[PUT Body Definition|PUT-Body-Definition]].
 
 The main logical unit used in the API. This is separate from a **Room**, which is used internally. The Public Room represents the properties of a physical room exposed through the API.
 
 Public Room, however, is not a strict subset of a **Room**. Devices within the room are separated into the general categories of "Display" and "Audio Device" within a Public Room. This division is not apparent in a **Room** object.
 
 ### Room
-> tl;dr Room is the Go struct that contains everything about a room that we have in the database.
+> TL;DR Room is the Go struct that contains everything about a room that we have in the database.
 
 At the time of this writing, this struct resides [here](https://github.com/byuoitav/configuration-database-microservice/blob/master/accessors/room.go).
 
@@ -28,7 +28,7 @@ A Room contains:
 * and a set of **Devices** contained within the room
 
 ### Command
-> tl;dr A command is a URL that points to a microservice that executes a command on a device a la `http://microservice-address.com/:address/power/on`
+> TL;DR A command is a URL that points to a microservice that executes a command on a device a la `http://microservice-address.com/:address/power/on`
 
 A command takes the form of an endpoint and a microservice address used to send a command to a device.
 
