@@ -59,9 +59,9 @@ Each Room configuration also contains a link to an implementation of the **Actio
 
 Command Evaluator is an interface with three methods, each with a different purpose:
 
-1. `Evaluate`
-1. `Validate`
-1. `GetIncompatableActions`
+1. [`Evaluate`](#evaluate) builds the list of commands to be executed
+1. [`Validate`](#validate) checks if the list of commands is valid (e.g. you can't blank a non-display device)
+1. [`GetIncompatableActions`](#getincompatableactions) looks for conflicting actions (e.g. you can't turn something on and off at the same time)
 
 #### Evaluate
 `Evaluate(base.PublicRoom) ([]ActionStructure, error)`
