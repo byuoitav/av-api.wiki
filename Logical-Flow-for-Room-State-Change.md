@@ -50,7 +50,6 @@ The AV-API maintains these mappings in the AV DB, as well as any logic surroundi
 >Note: It may be useful to reference the [AV API configuration database schema](https://raw.githubusercontent.com/byuoitav/configuration-database-microservice/master/docs/schema.png) and the [[Logical Constructs Explanation|Logical Constructs Internal to the API Service]] while reviewing this section.
 
 1. Get room configuration for room from Database
-1. Order commands in the configuration based on priority
 1. For each command call:
   1. `Evaluate()`
   1. `Validate()`
