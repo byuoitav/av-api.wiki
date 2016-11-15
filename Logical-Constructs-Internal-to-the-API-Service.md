@@ -49,21 +49,18 @@ Parameters for a command are denoted in the endpoint field of the command. They 
 The exception is :address, which is necessary for every command and will be replaced with the address of the device the command is being executed against. Thus **It is not necessary to include the address parameter in this list**
 
 ### Room Configuration
-
-A Room Configuration represents the logical rules that govern the interaction with a room. In our paradigm that takes the form of a set of links to implementations of the **Command Evaluator** interfaces. This set determines the behavior of each command for rooms with this configuration. (e.g. Scaling of volume levels from Max=100 to Max==70)
+A Room Configuration represents the logical rules that govern the interaction with a room. In our paradigm that takes the form of a set of links to implementations of the [Command Evaluator](#command-evaluator) interfaces. This set determines the behavior of each command for rooms with this configuration. (e.g. Scaling of volume levels from Max=100 to Max==70)
 
 Each Room configuration also contains a link to an implementation of the **Action Reconciler** interface. This is used to determine the interaction of commands within this room. (e.g. always turn Device1 off before Device2)
 
-
 ### Command Evaluator
->Familiarity with  [interfaces](https://golang.org/doc/effective_go.html#interfaces_and_types) is helpful to understanding this section
+> Familiarity with  [interfaces](https://golang.org/doc/effective_go.html#interfaces_and_types) is helpful to understanding this section
 
 Command Evaluator is an interface with three methods, each with a different purpose
 
-1. Evaluate
-1. Validate
-1. GetIncompatableActions
-
+1. `Evaluate`
+1. `Validate`
+1. `GetIncompatableActions`
 
 #### Evaluate
 
