@@ -12,6 +12,10 @@ The main logical unit used in the API. This is separate from a **Room**, which i
 Public Room, however, is not a strict subset of a **Room**. Devices within the room are separated into the general categories of "Display" and "Audio Device" within a Public Room. This division is not apparent in a **Room** object.
 
 ### Room
+> tl;dr Room is the Go struct that contains everything about a room that we have in the database.
+
+At the time of this writing, this struct resides [here](https://github.com/byuoitav/configuration-database-microservice/blob/master/accessors/room.go).
+
 > Note this may be renamed to 'internal room' or efforts may be taken to reconcile the two structures.
 
 This is the internal room object that represents all information necessary to execute actions against the room.
