@@ -5,6 +5,7 @@ Understanding the internal workings of the AV API Service (hereafter referred to
 Each section defines a logical struct, as well as a brief description of it's use.
 
 ### Public Room
+> tl;dr A Public Room is the Go struct representing the [[PUT Body Definition|PUT-Body-Definition]].
 
 The main logical unit used in the API. This is separate from a **Room**, which is used internally. The Public Room represents the properties of a physical room exposed through the API.
 
