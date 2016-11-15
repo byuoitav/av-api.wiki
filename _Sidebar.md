@@ -7,7 +7,7 @@
 
   * [[Diagram | System Architecture]]
 
-#### AV-APIInternals
+#### AV-API Internals
 
   * [[Logic Flow of Room State Change|Logical-Flow-for-Room-State-Change]] 
   * [[Component Definiton|Logical-Constructs-Internal-to-the-API-Service]] 
