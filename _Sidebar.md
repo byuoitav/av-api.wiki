@@ -1,13 +1,15 @@
-#### Use of the API
+## API Use
 
-  * [[Interaction|Interaction-with-the-API]]
-  * [[PUT Definition|PUT-Body-Definition]]
+**[[Interaction|Interaction-with-the-API]]**
 
-#### AV-API System
+**[[PUT Definition|PUT-Body-Definition]]**
 
-  * [[Diagram | System Architecture]]
+## AV API System
 
-#### AV-API Internals
+**[[Diagram | System Architecture]]**
 
-  * [[Logic Flow of Room State Change|Logical-Flow-for-Room-State-Change]] 
-  * [[Component Definiton|Logical-Constructs-Internal-to-the-API-Service]] 
+## AV API Internals
+
+**[[Logic Flow of Room State Change|Logical-Flow-for-Room-State-Change]]**
+
+**[[Component Definiton|Logical-Constructs-Internal-to-the-API-Service]]**
