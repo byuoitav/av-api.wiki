@@ -38,8 +38,8 @@ The current list of possible commands include
 * Standby (Place device into standby)
 * ChangeInput
 * SetVolume
-* Blank Screen
-* UnblankScreen
+* BlankDisplay
+* UnblankDisplay
 * Mute
 * Unmute
 
