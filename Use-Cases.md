@@ -4,6 +4,7 @@
 
 ## User Interaction
 1. Turn on a display
+1. Turn on audio device
 1. Change input to a display
 1. Mute an output
 1. Set volume in a room
