@@ -3,7 +3,7 @@
 - If the building-wide network is down, a user should still be able to control the room via the touchpanel
 
 ## User Interaction
-1. Turn on a display
+1. Turn on display
 1. Turn on audio device
 1. Change input to a display
 1. Mute an output
